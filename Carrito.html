@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito | ORNA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/Styles.css">
+</head>
+
+<body>
+  <header class="orna-header py-3">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <a href="index.html" class="text-decoration-none">
+          <img src="Imagenes/Logo.jpg" alt="Logo ORNA" width="40" height="55" class="img-fluid">
+        </a>
+
+        <nav class="d-flex flex-wrap justify-content-center justify-content-md-end gap-3 gap-lg-4 col-12 col-md-auto ms-md-auto order-md-2 mt-2 mt-md-0">
+          <a href="index.html" class="orna-link">Inicio</a>
+          <a href="index.html#Novedades" class="orna-link">Novedades</a>
+          <a href="Ropa.html" class="orna-link">Ropa</a>
+          <a href="Maquillaje.html" class="orna-link">Maquillaje</a>
+          <a href="#footer" class="orna-link">Contacto</a>
+          <a href="Carrito.html" class="orna-link position-relative d-inline-block" aria-label="Mi Carrito">
+            <i class="bi bi-cart fs-4"></i>
+            <span id="contador-carrito" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.72rem; padding: 3px 6px;">
+              0
+            </span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <h1>Mi Carrito</h1>
+  <main>
+    <div id="alerta-compra-exitosa" class="alert text-center mb-4 alerta-compra-orna" role="alert">
+      <strong>¡Gracias por tu compra en ORNA!</strong> Tu pedido ha sido procesado con éxito.
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div id="lista-productos-carrito"></div>
+
+        <section id="carrito-vacio" class="text-center py-5">
+          <div class="mb-3" style="color: #592328;">
+            <i class="bi bi-bag-x" style="font-size: 4rem;"></i>
+          </div>
+          <h3>Tu carrito está vacío</h3>
+          <p class="mb-4">Aún no has agregado prendas ni productos de maquillaje a tu bolsa de compras.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="Ropa.html" class="btn-solid theme-primary">Explorar Ropa</a>
+            <a href="Maquillaje.html" class="btn-solid theme-primary">Explorar Maquillaje</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-4">
+        <section>
+          <h4>Resumen del pedido</h4>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal (<span id="total-articulos">0</span> artículos):</span>
+            <span id="subtotal-carrito">$0.00 MXN</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Envío estimado:</span>
+            <span>Gratis</span>
+          </div>
+          <hr style="border-color: rgba(89, 35, 40, 0.25);">
+          <div class="d-flex justify-content-between fw-bold mb-4" style="color: #592328; font-size: 1.15rem;">
+            <span>Total:</span>
+            <span id="total-carrito">$0.00 MXN</span>
+          </div>
+          <button type="button" id="btn-finalizar-compra" onclick="finalizarCompra()" class="btn-solid theme-primary w-100 text-center mb-2">
+            Finalizar compra
+          </button>
+          <a href="index.html" class="btn-solid btn-seguir-comprando w-100 text-center mb-2">
+            Seguir comprando
+          </a>
+          <button type="button" id="btn-borrar-carrito" onclick="vaciarCarrito()" class="btn-solid w-100 text-center" style="display: none;">
+            <i class="bi bi-trash3 me-1"></i> Borrar carrito
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="container-fluid py-4 mt-5">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h4>Contacto</h4>
+        <ul class="list-unstyled ps-0 bg-transparent">
+          <li class="mb-2"><a href="#" class="text-decoration-none">Síguenos en Instagram.</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none">Síguenos en TikTok.</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none">Síguenos en Facebook.</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none">Escríbenos por WhatsApp.</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-3">
+        <h4>Menú</h4>
+        <ul class="list-unstyled ps-0 bg-transparent">
+          <li class="mb-2"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+          <li class="mb-2"><a href="index.html#Novedades" class="text-decoration-none">Novedades</a></li>
+          <li class="mb-2"><a href="Ropa.html" class="text-decoration-none">Ropa</a></li>
+          <li class="mb-2"><a href="Maquillaje.html" class="text-decoration-none">Maquillaje</a></li>
+          <li class="mb-2"><a href="#footer" class="text-decoration-none">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-5 mb-3">
+        <h4>Sucursales y Tienda</h4>
+        <p class="mb-2">
+          <strong>Sucursal Física:</strong><br>
+          Av. Reforma #123, Col. Centro, CDMX.<br>
+          Lunes a Sábado: 10:00 AM - 8:00 PM
+        </p>
+        <p class="mb-0">
+          <strong>Tienda en Línea:</strong><br>
+          Disponible las 24 horas del día.<br>
+          Envíos a todo México.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/Carrito.js"></script>
+</body>
+
+</html>
